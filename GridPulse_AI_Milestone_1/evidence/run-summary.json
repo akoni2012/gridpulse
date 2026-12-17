@@ -1,0 +1,21 @@
+{
+  "status": "COMPLETE",
+  "mode": "dry-run",
+  "run_id": "0a652a53-35bb-5cd0-941b-aaba4b1ab651",
+  "counts": {
+    "energy.asset.topology.v1": 1126,
+    "energy.consumption.profiles.v1": 96192,
+    "energy.clock.v1": 271000,
+    "energy.meter.readings.raw.v1": 9001,
+    "energy.feeder.readings.raw.v1": 180,
+    "energy.transformer.readings.raw.v1": 900,
+    "energy.meter.events.raw.v1": 100
+  },
+  "reference_included": true,
+  "simulated_minutes": 270,
+  "clock_mode": "meter",
+  "last_simulated_time": "2026-12-16T14:30:00Z",
+  "unpublished_delayed": 0,
+  "pending_scenarios": 0,
+  "error": null
+}

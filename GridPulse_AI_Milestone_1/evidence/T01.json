@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "test": "T01",
+  "run_id": "0a652a53-35bb-5cd0-941b-aaba4b1ab651",
+  "topology": {
+    "CITY": 2,
+    "SUBSTATION": 4,
+    "FEEDER": 20,
+    "TRANSFORMER": 100,
+    "METER": 1000
+  },
+  "history": {
+    "METER_READING": 1440000,
+    "FEEDER_READING": 28800,
+    "TRANSFORMER_READING": 144000
+  },
+  "profiles": 96192,
+  "checksums": "PASS",
+  "all_intervals_reconciled": true,
+  "schema_validation": "sampled history/profile + all topology"
+}

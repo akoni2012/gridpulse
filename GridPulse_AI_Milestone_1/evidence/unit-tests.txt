@@ -1,0 +1,15 @@
+test_canonical_events (test_m2_simulator.SimulatorTests.test_canonical_events) ... ok
+test_measurement_ids_and_key (test_m2_simulator.SimulatorTests.test_measurement_ids_and_key) ... ok
+test_meter_clock_and_optional_scenarios (test_m2_simulator.SimulatorTests.test_meter_clock_and_optional_scenarios) ... ok
+test_network_and_scale (test_m2_simulator.SimulatorTests.test_network_and_scale) ... ok
+test_normal_load_and_reconciliation (test_m2_simulator.SimulatorTests.test_normal_load_and_reconciliation) ... ok
+test_prepare_reproducible_and_projections (test_m2_simulator.SimulatorTests.test_prepare_reproducible_and_projections) ... Prepared /tmp/tmpmnbhqif8/a: 9,600 historical meter readings, 4,896 profiles, run_id=1d7fff63-77dd-5dc6-af87-ec37814825b5
+Prepared /tmp/tmpmnbhqif8/b: 9,600 historical meter readings, 4,896 profiles, run_id=1d7fff63-77dd-5dc6-af87-ec37814825b5
+ok
+test_scenario_validation (test_m2_simulator.SimulatorTests.test_scenario_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.934s
+
+OK
+PASS T01 {"status":"PASS","test":"T01","run_id":"1d7fff63-77dd-5dc6-af87-ec37814825b5","topology":{"CITY":2,"SUBSTATION":4,"FEEDER":20,"TRANSFORMER":100,"METER":100},"history":{"METER_READING":9600,"FEEDER_READING":1920,"TRANSFORMER_READING":9600},"profiles":4896,"checksums":"PASS","all_intervals_reconciled":true,"schema_validation":"all"}

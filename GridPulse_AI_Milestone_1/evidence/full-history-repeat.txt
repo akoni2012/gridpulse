@@ -1,0 +1,8 @@
+Generated 5/30 historical days
+Generated 10/30 historical days
+Generated 15/30 historical days
+Generated 20/30 historical days
+Generated 25/30 historical days
+Generated 30/30 historical days
+Prepared /workspace/scratch/57a51c693671/m2-validation-repeat: 1,440,000 historical meter readings, 96,192 profiles, run_id=0a652a53-35bb-5cd0-941b-aaba4b1ab651
+PASS: full 1,000-meter / 30-day run manifests identical, including all file SHA-256 hashes.

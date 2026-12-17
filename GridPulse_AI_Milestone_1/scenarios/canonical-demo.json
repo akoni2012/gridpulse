@@ -1,0 +1,12 @@
+[
+  {"at_minute":0,"scenario":"consumption_spike","target":"MTR-00142","value":8.7},
+  {"at_minute":30,"scenario":"feeder_loss","target":"FDR-012","value":16},
+  {"at_minute":60,"scenario":"feeder_outage","target":"FDR-008"},
+  {"at_minute":62,"scenario":"power_restoration","target":"FDR-008","count":46},
+  {"at_minute":64,"scenario":"power_restoration","target":"FDR-008"},
+  {"at_minute":90,"scenario":"meter_offline","target":"MTR-00218","duration_intervals":1},
+  {"at_minute":120,"scenario":"late_reading","target":"MTR-00142","delay_minutes":8},
+  {"at_minute":150,"scenario":"duplicate_event","target":"MTR-00142"},
+  {"at_minute":180,"scenario":"demand_surge","target":"CITY-B","value":35},
+  {"at_minute":210,"scenario":"correction","target":"MTR-00142","delay_minutes":8}
+]

@@ -1,0 +1,42 @@
+{
+  "generator_version": "2.0.0",
+  "seed": 42,
+  "namespace": "validation",
+  "run_id": "0a652a53-35bb-5cd0-941b-aaba4b1ab651",
+  "history_run_id": "c567c36c-35fc-5a74-bbb4-a14f00f3ab18",
+  "live_start": "2026-12-16T10:00:00Z",
+  "history_start": "2026-11-16T10:00:00Z",
+  "history_end": "2026-12-16T10:00:00Z",
+  "history_days": 30,
+  "interval_minutes": 30,
+  "expected_technical_loss_pct": 6,
+  "topology_counts": {
+    "CITY": 2,
+    "SUBSTATION": 4,
+    "FEEDER": 20,
+    "TRANSFORMER": 100,
+    "METER": 1000
+  },
+  "history_counts": {
+    "METER_READING": 1440000,
+    "FEEDER_READING": 28800,
+    "TRANSFORMER_READING": 144000
+  },
+  "profile_count": 96192,
+  "sha256": {
+    "history/feeder_readings.jsonl.gz": "529500fed8f5178ab0e375771c16af8c8802e1473982e32679a70a5a5134e144",
+    "history/meter_readings.jsonl.gz": "8cf8ffa4170da060f02d78393997e2e3fcbe884eb03ca2f66691448cf4c87426",
+    "history/topology.jsonl": "b00720c36967e7230c51ca0ab5d89e620f3f4b51f07baf1e42949a5c5412035c",
+    "history/transformer_readings.jsonl.gz": "dfbf95e3b518816dae07bed43902ab1302e6cbe6123063d786e47d8090902164",
+    "reference/cities.json": "ac7995122d9cd387910b086c82dd17c8a0b833c34bdb6ddb84cc6a86d6c017b0",
+    "reference/customer_profiles.json": "63bf3d7e1d3436afa1cc17300852a06ff0660ccae483a25586a95778ecab95bd",
+    "reference/feeders.json": "6da7b1eda41cb3b2fefcfa9a9e93a97790083fcd1bcfed6762370fa1ce616fcf",
+    "reference/historical_incidents.json": "54618557b2cd829d36e17eb4959463f5b6bec4870c3fd546b27241ef6ef98d8c",
+    "reference/meter_metadata.json": "fa55444f2ccb7677e8290cb2530c1a7eb4bd8771871e103011015a629154a76e",
+    "reference/profiles.jsonl.gz": "e2c31fbae9eb6b3000f8c56ae974603b8472c10f8acc2dc2f28b2f54a7639d74",
+    "reference/substations.json": "bda590d049d8e253065051f48611aef8e25ee663295b5b62f6d410eec824f275",
+    "reference/topology.jsonl": "9fa16aa650667f406a6435024f6b84a3c6419fa796a5a7602747b7a54f9ac987",
+    "reference/transformers.json": "517b2ea7a944d4f9c78b733b250c63336595f1fb26aa48f9a63f02735ebe76fc"
+  },
+  "timestamp_policy": "Offline historical and reference seed ingestion timestamps are synthetic; live telemetry uses first actual wall-clock emission."
+}
