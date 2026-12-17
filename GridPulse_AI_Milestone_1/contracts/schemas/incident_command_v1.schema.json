@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:incident_command:v1",
+  "title": "GridPulse incident_command v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "command_id",
+    "incident_id",
+    "incident_type",
+    "asset_id",
+    "actor",
+    "action"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "INCIDENT_COMMAND"
+    },
+    "command_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "incident_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "incident_type": {
+      "enum": [
+        "ABNORMAL_CONSUMPTION",
+        "UNEXPECTED_FEEDER_LOSS",
+        "POTENTIAL_OUTAGE",
+        "MISSING_TELEMETRY",
+        "ABNORMAL_DEMAND",
+        "TAMPERING_RISK",
+        "TRANSFORMER_OVERLOAD"
+      ]
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "enum": [
+        "ACK",
+        "INVESTIGATE",
+        "CLOSE"
+      ]
+    }
+  }
+}

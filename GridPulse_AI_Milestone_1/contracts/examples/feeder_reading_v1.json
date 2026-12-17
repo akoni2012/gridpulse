@@ -1,0 +1,15 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-feeder_reading-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "FEEDER_READING",
+  "interval_start": "2026-12-16T10:00:00Z",
+  "interval_end": "2026-12-16T10:30:00Z",
+  "feeder_id": "FDR-012",
+  "supplied_import_kwh": 500,
+  "supplied_export_kwh": 0,
+  "quality_status": "ACTUAL"
+}

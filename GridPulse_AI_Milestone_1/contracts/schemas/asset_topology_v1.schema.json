@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:asset_topology:v1",
+  "title": "GridPulse asset_topology v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "asset_id",
+    "asset_type",
+    "parent_id",
+    "city_id",
+    "active",
+    "topology_version",
+    "effective_at",
+    "expected_meter_count"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "ASSET_TOPOLOGY"
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_type": {
+      "enum": [
+        "CITY",
+        "SUBSTATION",
+        "FEEDER",
+        "TRANSFORMER",
+        "METER"
+      ]
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "city_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "topology_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "expected_meter_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "feeder_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transformer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gateway_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "customer_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rated_kva": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

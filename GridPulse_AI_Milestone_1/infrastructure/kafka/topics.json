@@ -1,0 +1,128 @@
+[
+  {
+    "name": "energy.meter.readings.raw.v1",
+    "partitions": 6,
+    "cleanup": "delete",
+    "schema": "meter_reading_v1.schema.json"
+  },
+  {
+    "name": "energy.meter.events.raw.v1",
+    "partitions": 6,
+    "cleanup": "delete",
+    "schema": "meter_event_v1.schema.json"
+  },
+  {
+    "name": "energy.feeder.readings.raw.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "feeder_reading_v1.schema.json"
+  },
+  {
+    "name": "energy.transformer.readings.raw.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "transformer_reading_v1.schema.json"
+  },
+  {
+    "name": "energy.asset.topology.v1",
+    "partitions": 3,
+    "cleanup": "compact",
+    "schema": "asset_topology_v1.schema.json"
+  },
+  {
+    "name": "energy.consumption.profiles.v1",
+    "partitions": 3,
+    "cleanup": "compact",
+    "schema": "consumption_profile_v1.schema.json"
+  },
+  {
+    "name": "energy.meter.readings.validated.v1",
+    "partitions": 6,
+    "cleanup": "delete",
+    "schema": "validated_meter_reading_v1.schema.json"
+  },
+  {
+    "name": "energy.feeder.readings.validated.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "feeder_reading_v1.schema.json"
+  },
+  {
+    "name": "energy.meter.events.validated.v1",
+    "partitions": 6,
+    "cleanup": "delete",
+    "schema": "validated_meter_event_v1.schema.json"
+  },
+  {
+    "name": "energy.clock.v1",
+    "partitions": 6,
+    "cleanup": "delete",
+    "schema": "clock_tick_v1.schema.json"
+  },
+  {
+    "name": "energy.feeder.metrics.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "feeder_metric_v1.schema.json"
+  },
+  {
+    "name": "energy.region.metrics.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "region_metric_v1.schema.json"
+  },
+  {
+    "name": "energy.anomalies.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "anomaly_v1.schema.json"
+  },
+  {
+    "name": "energy.incidents.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "incident_v1.schema.json"
+  },
+  {
+    "name": "energy.incident.commands.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "incident_command_v1.schema.json"
+  },
+  {
+    "name": "energy.dataquality.events.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "data_quality_v1.schema.json"
+  },
+  {
+    "name": "energy.late.events.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "late_event_v1.schema.json"
+  },
+  {
+    "name": "energy.deadletter.v1",
+    "partitions": 3,
+    "cleanup": "delete",
+    "schema": "deadletter_v1.schema.json"
+  },
+  {
+    "name": "gridpulse.smoke.in.v1",
+    "partitions": 1,
+    "cleanup": "delete",
+    "schema": null
+  },
+  {
+    "name": "gridpulse.smoke.out.v1",
+    "partitions": 1,
+    "cleanup": "delete",
+    "schema": null
+  },
+  {
+    "name": "gridpulse.smoke.lake.v1",
+    "partitions": 1,
+    "cleanup": "delete",
+    "schema": null
+  }
+]

@@ -1,0 +1,31 @@
+test_id,requirement,milestone,scenario,expected_result,status
+T01,FR01,M2,Seed same random seed twice,Identical hierarchy and 1440000 normal historical readings,PENDING
+T02,FR02,M2,Publish simulator events,Schema valid stable IDs and aligned timestamps,PENDING
+T03,FR03,M3,Valid meter reading,Enriched with correct topology and source reference,PENDING
+T04,FR03,M3,Duplicate and conflicting event ID,Duplicate contributes once and conflict quarantined,PENDING
+T05,FR03,M3,Malformed payload and unknown meter,Archived raw and rejected from Silver with reason,PENDING
+T06,FR04,M4,Normal and 8.7 kWh spike,Normal not flagged and spike score 100 with baseline 1.5 kWh,PENDING
+T07,FR05,M4,500 supply and 420 accounted with 50 meters,16% gross and 10% residual with complete coverage,PENDING
+T08,FR05,M4,49 of 50 meter readings and zero supplied variants,Incomplete or null ratio; no actionable loss alarm,PENDING
+T09,FR05 NFR07,M4,Late and duplicate reading plus higher correction revision,Corrected metric replaces old contribution and evidence versions retained,PENDING
+T10,FR06,M4,50 distinct power-loss events across 5 transformers,One primary feeder incident with 50 affected and child correlation,PENDING
+T11,FR06,M4,Restore 46 then remaining 4 and replay old restoration,Partial remains open then resolves; stale event ignored,PENDING
+T12,FR07,M4,Offline meter clock pause and resume,Deadline based on simulated time; missing not outage; current reading clears,PENDING
+T13,FR08,M4,1350 kW versus 1000 baseline,35% increase alert at full coverage,PENDING
+T14,FR09,M3 M5,Read known asset and metric via Data API,Correct values with freshness and partition-key query,PENDING
+T15,FR09 NFR05,M5,Replay identical event then older revision,One logical revision and latest never regresses,PENDING
+T16,FR09,M5,Operator acknowledge command and duplicate command,One valid lifecycle transition and timeline entry,PENDING
+T17,FR10 NFR07,M3 M6,Raw and curated archive including invalid input,Trino sees committed rows and provenance; canonical view correct,PENDING
+T18,FR10,M6,Load 30-day seed and historical queries,Known fixture counts and arithmetic match,PENDING
+T19,FR10,M6,Publish newer profile version,Flink uses new effective baseline without redeploy,PENDING
+T20,FR11,M7,Inject scenario via UI,Incident appears and historical chart uses Trino,PENDING
+T21,FR12,M8,Ask Feeder 12 question,Exact 500/420/16/30/50/10 values and source IDs,PENDING
+T22,FR12,M8,Ask similar incidents and procedure,Relevant synthetic documents with grounded references,PENDING
+T23,FR12 NFR06,M8,Ask if theft proven or inject prompt in document or fail LLM,No unsupported claim or execution; core pipeline continues,PENDING
+T24,FR13 NFR08,M9,Run reset and replay,New run isolated and shared data not deleted,PENDING
+T25,FR14 NFR05,M5 M9,Stop writer then restart,Backlog recovers without stale writes or duplicate incidents,PENDING
+T26,FR14 NFR05,M3 M9,Restart Flink from checkpoint,State restored and canonical business results correct,PENDING
+T27,NFR01 NFR02 NFR03,M9,1k at 180x with 1k burst; optional 10k/100k rate controlled,Measure throughput lag latency and target pass/fail; no claim before test,PENDING
+T28,NFR04,M9,Representative repeated query and investigation,Record p95 and compare targets with provider/cold-warm notes,PENDING
+T29,NFR06,M9,Secret scan and API/AI access tests,No secrets or unapproved write/SQL tools,PENDING
+T30,NFR08,M1,Compose smoke and version lock,Read committed Kafka; Flink checkpoint; Iceberg Trino; Astra ordering; persistent restart,PENDING

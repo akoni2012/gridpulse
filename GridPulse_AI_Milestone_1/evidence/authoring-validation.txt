@@ -1,0 +1,24 @@
+Milestone 1 authoring validation — source/static/mocked only; no Docker or live Astra.
+---
+17 schema/example pairs validated; required-field and unknown-field checks passed.
+---
+test_astra_opt_in_blocks_writes (__main__.InfrastructureTests.test_astra_opt_in_blocks_writes) ... ok
+test_astra_probe_with_fake_paged_responses (__main__.InfrastructureTests.test_astra_probe_with_fake_paged_responses) ... ok
+test_checkpoint_state (__main__.InfrastructureTests.test_checkpoint_state) ... ok
+test_contract_fixtures (__main__.InfrastructureTests.test_contract_fixtures) ... ok
+test_manifest (__main__.InfrastructureTests.test_manifest) ... ok
+test_pinned_versions_align (__main__.InfrastructureTests.test_pinned_versions_align) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.071s
+
+OK
+PASS: 17 schemas and fixtures; invalid controls rejected before Kafka.
+---
+Compose YAML syntax, declared dependencies and loopback ports checked.
+---
+docker compose --profile lakehouse --profile streaming --profile ui up -d --build kafka schema-registry minio minio-init iceberg-rest trino flink-jobmanager flink-taskmanager
+.venv/bin/python scripts/m1.py health
+.venv/bin/python scripts/m1.py provision
+.venv/bin/python scripts/m1.py verify
+Docker engine, Maven compilation and external Data API: NOT RUN.

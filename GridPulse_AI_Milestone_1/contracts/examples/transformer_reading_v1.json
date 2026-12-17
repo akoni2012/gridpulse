@@ -1,0 +1,13 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-transformer_reading-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "TRANSFORMER_READING",
+  "transformer_id": "TR-045",
+  "temperature_c": 92,
+  "apparent_power_kva": 475,
+  "rated_kva": 500
+}

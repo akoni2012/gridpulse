@@ -1,0 +1,32 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-incident-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "INCIDENT",
+  "asset_id": "FDR-012",
+  "severity": "HIGH",
+  "rule_version": "1.0",
+  "evidence_refs": [
+    "evt-feeder_metric-001"
+  ],
+  "evidence": {
+    "feeder_id": "FDR-012",
+    "supplied_kwh": 500,
+    "accounted_kwh": 420,
+    "gross_loss_kwh": 80,
+    "gross_loss_pct": 16,
+    "expected_technical_loss_pct": 6,
+    "expected_loss_kwh": 30,
+    "residual_loss_kwh": 50,
+    "residual_loss_pct": 10
+  },
+  "incident_id": "INC-000012",
+  "incident_type": "UNEXPECTED_FEEDER_LOSS",
+  "status": "OPEN",
+  "is_primary": true,
+  "occurred_at": "2026-12-16T10:30:00Z",
+  "updated_at": "2026-12-16T10:30:00Z"
+}

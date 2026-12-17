@@ -1,0 +1,23 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-validated_meter_reading-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "VALIDATED_METER_READING",
+  "interval_start": "2026-12-16T10:00:00Z",
+  "interval_end": "2026-12-16T10:30:00Z",
+  "meter_id": "MTR-00142",
+  "import_kwh": 8.7,
+  "export_kwh": 0,
+  "sequence_number": 93821,
+  "quality_status": "ACTUAL",
+  "voltage_v": 230.4,
+  "city_id": "CITY-A",
+  "feeder_id": "FDR-003",
+  "transformer_id": "TR-015",
+  "topology_version": 1,
+  "customer_type": "RESIDENTIAL",
+  "source_event_id": "evt-meter_reading-001"
+}

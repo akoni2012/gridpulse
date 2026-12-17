@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:anomaly:v1",
+  "title": "GridPulse anomaly v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "asset_id",
+    "severity",
+    "rule_version",
+    "evidence_refs",
+    "evidence",
+    "anomaly_id",
+    "anomaly_type",
+    "condition"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "ANOMALY"
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "rule_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "anomaly_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "anomaly_type": {
+      "enum": [
+        "ABNORMAL_CONSUMPTION",
+        "UNEXPECTED_FEEDER_LOSS",
+        "POTENTIAL_OUTAGE",
+        "MISSING_TELEMETRY",
+        "ABNORMAL_DEMAND",
+        "TAMPERING_RISK",
+        "TRANSFORMER_OVERLOAD"
+      ]
+    },
+    "condition": {
+      "enum": [
+        "ACTIVE",
+        "CLEARED"
+      ]
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}

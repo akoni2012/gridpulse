@@ -1,0 +1,179 @@
+name: gridpulse
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    ports: ["127.0.0.1:${KAFKA_HOST_PORT:-9092}:9092"]
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:29092,HOST://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092,HOST://localhost:${KAFKA_HOST_PORT:-9092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: -Xms512m -Xmx768m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    healthcheck:
+      test: [CMD-SHELL, '/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --list >/dev/null 2>&1']
+      interval: 10s
+      timeout: 10s
+      retries: 18
+      start_period: 20s
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.9.0
+    depends_on:
+      kafka: {condition: service_healthy}
+    ports: ["127.0.0.1:${REGISTRY_HOST_PORT:-8081}:8081"]
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: PLAINTEXT://kafka:29092
+      SCHEMA_REGISTRY_KAFKASTORE_TOPIC_REPLICATION_FACTOR: 1
+      SCHEMA_REGISTRY_HEAP_OPTS: -Xms256m -Xmx512m
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS http://localhost:8081/subjects >/dev/null']
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  kafka-ui:
+    image: provectuslabs/kafka-ui:v0.7.2
+    profiles: [ui]
+    depends_on:
+      kafka: {condition: service_healthy}
+      schema-registry: {condition: service_healthy}
+    ports: ["127.0.0.1:${KAFKA_UI_PORT:-8080}:8080"]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: gridpulse
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_SCHEMAREGISTRY: http://schema-registry:8081
+      JAVA_OPTS: -Xmx384m
+  # Legacy service names preserve the S3 hostname used by Flink, Iceberg and Trino.
+  minio:
+    image: rustfs/rustfs:1.0.7
+    profiles: [lakehouse]
+    command: ["/data"]
+    environment:
+      RUSTFS_ACCESS_KEY: gridpulse-local
+      RUSTFS_SECRET_KEY: gridpulse-local-secret
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_OBS_LOGGER_LEVEL: error
+    ports: ["127.0.0.1:${MINIO_HOST_PORT:-9000}:9000", "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"]
+    # Use a fresh RustFS volume; never mount MinIO's on-disk files into RustFS.
+    volumes: [rustfs-data:/data]
+  minio-init:
+    image: amazon/aws-cli:2.44.0
+    profiles: [lakehouse]
+    depends_on: [minio]
+    environment:
+      AWS_ACCESS_KEY_ID: gridpulse-local
+      AWS_SECRET_ACCESS_KEY: gridpulse-local-secret
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_EC2_METADATA_DISABLED: "true"
+      AWS_MAX_ATTEMPTS: "2"
+      AWS_CONFIG_FILE: /tmp/gridpulse-aws-config
+      AWS_PAGER: ""
+      AWS_CLI_AUTO_PROMPT: "off"
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - |
+        aws configure set default.s3.addressing_style path
+        s3() {
+          aws --endpoint-url http://minio:9000 --cli-connect-timeout 3 --cli-read-timeout 5 s3api "$$@"
+        }
+        n=0
+        until s3 list-buckets >/dev/null 2>&1; do
+          n=$$((n+1)); [ "$$n" -lt 60 ] || { s3 list-buckets; exit 1; }; sleep 2
+        done
+        for bucket in warehouse flink-state; do
+          if ! s3 head-bucket --bucket "$$bucket" >/dev/null 2>&1; then
+            s3 create-bucket --bucket "$$bucket" >/dev/null
+          fi
+          s3 head-bucket --bucket "$$bucket"
+          echo "Bucket ready: $$bucket"
+        done
+  iceberg-rest:
+    image: apache/iceberg-rest-fixture:1.9.2
+    profiles: [lakehouse]
+    depends_on:
+      minio-init: {condition: service_completed_successfully}
+    environment:
+      AWS_ACCESS_KEY_ID: gridpulse-local
+      AWS_SECRET_ACCESS_KEY: gridpulse-local-secret
+      AWS_REGION: us-east-1
+      CATALOG_WAREHOUSE: s3://warehouse/
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://minio:9000
+      CATALOG_S3_PATH__STYLE__ACCESS: "true"
+      CATALOG_URI: "jdbc:sqlite:/catalog/catalog.db?journal_mode=WAL"
+      CATALOG_CATALOG__IMPL: org.apache.iceberg.jdbc.JdbcCatalog
+    volumes: [catalog-data:/catalog]
+    user: "0:0"
+    ports: ["127.0.0.1:${ICEBERG_HOST_PORT:-8181}:8181"]
+  trino:
+    image: trinodb/trino:476
+    profiles: [lakehouse]
+    depends_on: [iceberg-rest]
+    ports: ["127.0.0.1:${TRINO_HOST_PORT:-8083}:8080"]
+    volumes:
+      - ./infrastructure/trino/catalog/iceberg.properties:/etc/trino/catalog/iceberg.properties:ro
+      - ./infrastructure/trino/jvm.config:/etc/trino/jvm.config:ro
+      - ./infrastructure/trino/config.properties:/etc/trino/config.properties:ro
+  flink-jobmanager:
+    image: gridpulse/flink:1.20.2-m1
+    build:
+      context: .
+      dockerfile: infrastructure/flink/Dockerfile
+    profiles: [streaming]
+    depends_on:
+      kafka: {condition: service_healthy}
+      minio-init: {condition: service_completed_successfully}
+    command: jobmanager
+    ports: ["127.0.0.1:${FLINK_HOST_PORT:-8082}:8081"]
+    environment: &flink-env
+      AWS_ACCESS_KEY_ID: gridpulse-local
+      AWS_SECRET_ACCESS_KEY: gridpulse-local-secret
+      AWS_REGION: us-east-1
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        rest.address: flink-jobmanager
+        jobmanager.memory.process.size: 1024m
+        taskmanager.memory.process.size: 2048m
+        taskmanager.numberOfTaskSlots: 4
+        parallelism.default: 1
+        execution.checkpointing.interval: 5s
+        execution.checkpointing.mode: EXACTLY_ONCE
+        execution.checkpointing.storage: filesystem
+        execution.checkpointing.dir: s3://flink-state/checkpoints
+        execution.checkpointing.savepoint-dir: s3://flink-state/savepoints
+        execution.checkpointing.externalized-checkpoint-retention: RETAIN_ON_CANCELLATION
+        restart-strategy.type: fixed-delay
+        restart-strategy.fixed-delay.attempts: 10
+        restart-strategy.fixed-delay.delay: 3s
+        s3.endpoint: http://minio:9000
+        s3.path.style.access: true
+        s3.access-key: gridpulse-local
+        s3.secret-key: gridpulse-local-secret
+  flink-taskmanager:
+    image: gridpulse/flink:1.20.2-m1
+    profiles: [streaming]
+    depends_on: [flink-jobmanager]
+    command: taskmanager
+    environment: *flink-env
+volumes:
+  kafka-data:
+  rustfs-data:
+  catalog-data:

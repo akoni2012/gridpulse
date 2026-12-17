@@ -1,0 +1,29 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-feeder_metric-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "FEEDER_METRIC",
+  "interval_start": "2026-12-16T10:00:00Z",
+  "interval_end": "2026-12-16T10:30:00Z",
+  "coverage_pct": 100,
+  "actual_meter_count": 50,
+  "expected_meter_count": 50,
+  "status": "FINAL",
+  "topology_version": 1,
+  "rule_version": "1.0",
+  "evidence_refs": [
+    "evt-feeder_reading-001"
+  ],
+  "feeder_id": "FDR-012",
+  "supplied_kwh": 500,
+  "accounted_kwh": 420,
+  "gross_loss_kwh": 80,
+  "gross_loss_pct": 16,
+  "expected_technical_loss_pct": 6,
+  "expected_loss_kwh": 30,
+  "residual_loss_kwh": 50,
+  "residual_loss_pct": 10
+}

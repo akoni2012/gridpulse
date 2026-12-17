@@ -1,0 +1,15 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-deadletter-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "DEADLETTER",
+  "source_topic": "energy.meter.readings.raw.v1",
+  "source_partition": 0,
+  "source_offset": 12,
+  "raw_payload": "invalid json",
+  "payload_encoding": "UTF8",
+  "reason": "JSON_PARSE_ERROR"
+}

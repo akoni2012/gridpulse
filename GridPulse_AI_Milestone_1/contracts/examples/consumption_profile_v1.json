@@ -1,0 +1,20 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-consumption_profile-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "CONSUMPTION_PROFILE",
+  "asset_id": "MTR-00142",
+  "day_type": "WEEKDAY",
+  "time_slot": 20,
+  "mean": 1.12,
+  "stddev": 0.21,
+  "p05": 0.51,
+  "p95": 1.5,
+  "unit": "kWh",
+  "sample_count": 22,
+  "profile_version": 1,
+  "effective_at": "2026-12-16T00:00:00Z"
+}

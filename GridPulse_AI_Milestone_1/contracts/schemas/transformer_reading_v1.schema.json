@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:transformer_reading:v1",
+  "title": "GridPulse transformer_reading v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "transformer_id",
+    "temperature_c",
+    "apparent_power_kva",
+    "rated_kva"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "TRANSFORMER_READING"
+    },
+    "transformer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temperature_c": {
+      "type": "number"
+    },
+    "apparent_power_kva": {
+      "type": "number",
+      "minimum": 0
+    },
+    "rated_kva": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

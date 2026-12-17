@@ -1,0 +1,12 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-meter_event-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "METER_EVENT",
+  "meter_id": "MTR-00142",
+  "event_kind": "POWER_LOSS",
+  "sequence_number": 93822
+}

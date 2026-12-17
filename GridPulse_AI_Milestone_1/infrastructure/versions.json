@@ -1,0 +1,19 @@
+{
+  "status": "candidate versions; runtime lock must be captured locally",
+  "kafka": "3.9.1",
+  "schema_registry": "7.9.0",
+  "kafka_ui": "0.7.2",
+  "flink": "1.20.2",
+  "java": "17",
+  "scala": "2.12",
+  "flink_kafka_connector": "3.3.0-1.20",
+  "iceberg_runtime": "1.9.2",
+  "iceberg_aws_bundle": "1.9.2",
+  "hadoop_client": "3.4.1",
+  "iceberg_rest_fixture": "1.9.2",
+  "trino": "476",
+  "maven_builder": "3.9.9-eclipse-temurin-17",
+  "astra_client": "HTTPS Data API v1 (stdlib probe); astrapy writer planned for M3/M5",
+  "rustfs": "1.0.7",
+  "aws_cli": "2.44.0"
+}

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:feeder_metric:v1",
+  "title": "GridPulse feeder_metric v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "interval_start",
+    "interval_end",
+    "coverage_pct",
+    "actual_meter_count",
+    "expected_meter_count",
+    "status",
+    "topology_version",
+    "rule_version",
+    "evidence_refs",
+    "feeder_id",
+    "supplied_kwh",
+    "accounted_kwh",
+    "gross_loss_kwh",
+    "gross_loss_pct",
+    "expected_technical_loss_pct",
+    "expected_loss_kwh",
+    "residual_loss_kwh",
+    "residual_loss_pct"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "FEEDER_METRIC"
+    },
+    "interval_start": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "interval_end": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "coverage_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "actual_meter_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expected_meter_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "PROVISIONAL",
+        "FINAL",
+        "CORRECTED"
+      ]
+    },
+    "topology_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rule_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "feeder_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supplied_kwh": {
+      "type": "number"
+    },
+    "accounted_kwh": {
+      "type": "number"
+    },
+    "gross_loss_kwh": {
+      "type": "number"
+    },
+    "gross_loss_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_technical_loss_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "expected_loss_kwh": {
+      "type": "number"
+    },
+    "residual_loss_kwh": {
+      "type": "number"
+    },
+    "residual_loss_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

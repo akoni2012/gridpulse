@@ -1,0 +1,13 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-late_event-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "LATE_EVENT",
+  "asset_id": "MTR-00142",
+  "original_event_id": "evt-meter_reading-001",
+  "original_topic": "energy.meter.readings.validated.v1",
+  "reason": "Beyond correction horizon"
+}

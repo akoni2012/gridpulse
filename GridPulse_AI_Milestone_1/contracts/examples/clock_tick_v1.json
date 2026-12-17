@@ -1,0 +1,12 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "evt-clock_tick-001",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:30:05Z",
+  "revision": 1,
+  "event_type": "CLOCK_TICK",
+  "simulated_time": "2026-12-16T10:30:00Z",
+  "target_type": "METER",
+  "target_id": "MTR-00142"
+}

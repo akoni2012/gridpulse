@@ -1,0 +1,11 @@
+{
+  "milestone": "M1",
+  "test": "T30",
+  "status": "PENDING_RUNTIME",
+  "source_validation": "PASS",
+  "docker_build_and_java_compile": "NOT_RUN",
+  "actual_kafka_and_flink": "NOT_RUN",
+  "iceberg_and_trino": "NOT_RUN",
+  "astra_db_cloud": "NOT_RUN",
+  "next": "Run make verify in the user's dedicated local project with Astra sandbox credentials."
+}

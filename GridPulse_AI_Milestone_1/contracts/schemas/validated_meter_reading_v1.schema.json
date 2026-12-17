@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:validated_meter_reading:v1",
+  "title": "GridPulse validated_meter_reading v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "interval_start",
+    "interval_end",
+    "meter_id",
+    "import_kwh",
+    "export_kwh",
+    "sequence_number",
+    "quality_status",
+    "city_id",
+    "feeder_id",
+    "transformer_id",
+    "topology_version",
+    "customer_type",
+    "source_event_id"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "VALIDATED_METER_READING"
+    },
+    "interval_start": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "interval_end": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "meter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "import_kwh": {
+      "type": "number",
+      "minimum": 0
+    },
+    "export_kwh": {
+      "type": "number",
+      "minimum": 0
+    },
+    "sequence_number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "quality_status": {
+      "enum": [
+        "ACTUAL",
+        "ESTIMATED",
+        "INVALID"
+      ]
+    },
+    "city_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feeder_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transformer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topology_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "customer_type": {
+      "enum": [
+        "RESIDENTIAL",
+        "COMMERCIAL",
+        "INDUSTRIAL"
+      ]
+    },
+    "source_event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "voltage_v": {
+      "type": "number",
+      "minimum": 0
+    },
+    "current_a": {
+      "type": "number",
+      "minimum": 0
+    },
+    "power_factor": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    }
+  }
+}
