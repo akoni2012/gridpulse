@@ -1,0 +1,11 @@
+{
+  "T03": "PASS",
+  "T04": "PASS",
+  "T05": "PASS",
+  "clock_progress": "PASS",
+  "validated_meter_count": 3,
+  "quarantined": 7,
+  "latest_event_id": "8cdbe1a77092fc1abb97f662e1b4265a5b1521db5f64bb3bbcf76a3538c8140f",
+  "revision": 2,
+  "import_kwh": 9.2
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "2ac4d302-bfb5-5510-91ec-99c4e93ac961",
+  "event_id": "1d241be55e3ce4839bafac86486b0ffb98bf5d623e6edf5f44525e9c1d6ab1a2",
+  "schema_version": 1,
+  "event_time": "2026-12-16T10:30:00Z",
+  "ingestion_time": "2026-12-16T10:00:00Z",
+  "revision": 1,
+  "event_type": "METER_READING",
+  "interval_start": "2026-12-16T10:00:00Z",
+  "interval_end": "2026-12-16T10:30:00Z",
+  "meter_id": "MTR-00001",
+  "import_kwh": 8.7,
+  "export_kwh": 0.0,
+  "sequence_number": 1,
+  "quality_status": "ACTUAL",
+  "voltage_v": 230.0,
+  "current_a": 79.634,
+  "power_factor": 0.95
+}

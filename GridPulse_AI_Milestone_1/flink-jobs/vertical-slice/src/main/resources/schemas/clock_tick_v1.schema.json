@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:clock_tick:v1",
+  "title": "GridPulse clock_tick v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "simulated_time",
+    "target_type",
+    "target_id"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "CLOCK_TICK"
+    },
+    "simulated_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "target_type": {
+      "enum": [
+        "METER",
+        "PARTITION",
+        "GLOBAL"
+      ]
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

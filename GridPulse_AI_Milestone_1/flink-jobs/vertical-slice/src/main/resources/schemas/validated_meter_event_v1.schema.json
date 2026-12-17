@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:validated_meter_event:v1",
+  "title": "GridPulse validated_meter_event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "meter_id",
+    "event_kind",
+    "sequence_number",
+    "city_id",
+    "feeder_id",
+    "transformer_id",
+    "topology_version",
+    "customer_type",
+    "source_event_id"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "VALIDATED_METER_EVENT"
+    },
+    "meter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_kind": {
+      "enum": [
+        "POWER_LOSS",
+        "POWER_RESTORED",
+        "LOW_VOLTAGE",
+        "TAMPER_ALERT"
+      ]
+    },
+    "sequence_number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "city_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feeder_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transformer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topology_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "customer_type": {
+      "enum": [
+        "RESIDENTIAL",
+        "COMMERCIAL",
+        "INDUSTRIAL"
+      ]
+    },
+    "source_event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gateway_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "voltage_v": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

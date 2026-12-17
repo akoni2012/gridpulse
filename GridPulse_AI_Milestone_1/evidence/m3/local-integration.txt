@@ -1,0 +1,29 @@
+Formatting metadata directory /tmp/gp-runtime/kafka-local-proof-4 with metadata.version 3.9-IV0.
+%3|1797479682.399|FAIL|rdkafka#producer-1| [thrd:localhost:19092/bootstrap]: localhost:19092/bootstrap: Connect to ipv6#[::1]:19092 failed: Connection refused (after 0ms in state CONNECT)
+Created 22 real Kafka topics
+Prepared /tmp/gp-runtime/integration-4: 9,600 historical meter readings, 4,896 profiles, run_id=0d20809a-e260-5de3-8f8e-90a3271a0cfc
+%3|1797479683.383|FAIL|rdkafka#producer-1| [thrd:localhost:19092/bootstrap]: localhost:19092/bootstrap: Connect to ipv6#[::1]:19092 failed: Connection refused (after 0ms in state CONNECT)
+%4|1797479683.495|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker 127.0.0.1:19092/1: Broker: Coordinator load in progress: retrying
+Reference records acknowledged: {'energy.asset.topology.v1': 226, 'energy.consumption.profiles.v1': 4896}
+PASS reference readiness: {'energy.asset.topology.v1': 226, 'energy.consumption.profiles.v1': 4896}
+Starting cluster.
+Starting standalonesession daemon on host 18beaf01d6bb.
+Starting taskexecutor daemon on host 18beaf01d6bb.
+Flink cluster running: {'taskmanagers': 1, 'slots-total': 4, 'slots-available': 4, 'jobs-running': 0, 'jobs-finished': 0, 'jobs-cancelled': 0, 'jobs-failed': 0, 'flink-version': '1.20.2', 'flink-commit': '1641cb9'}
+Job has been submitted with JobID 8c60f0a1c0862578404bf1f9bbb3a65c
+Real Kafka/Flink J01 checkpoint: {'className': 'completed', 'id': 1, 'status': 'COMPLETED', 'is_savepoint': False, 'savepointFormat': None, 'trigger_timestamp': 1797479699101, 'latest_ack_timestamp': 1797479699187, 'checkpointed_size': 11623, 'state_size': 11623, 'end_to_end_duration': 86, 'alignment_buffered': 0, 'processed_data': 0, 'persisted_data': 0, 'num_subtasks': 4, 'num_acknowledged_subtasks': 4, 'checkpoint_type': 'CHECKPOINT', 'tasks': {}, 'external_path': 'file:/tmp/gp-runtime/proof-checkpoints-4/8c60f0a1c0862578404bf1f9bbb3a65c/chk-1', 'discarded': False}
+Real Flink archive checkpoint: {'className': 'completed', 'id': 1, 'status': 'COMPLETED', 'is_savepoint': False, 'savepointFormat': None, 'trigger_timestamp': 1797479719164, 'latest_ack_timestamp': 1797479719662, 'checkpointed_size': 8004, 'state_size': 8004, 'end_to_end_duration': 498, 'alignment_buffered': 0, 'processed_data': 0, 'persisted_data': 0, 'num_subtasks': 4, 'num_acknowledged_subtasks': 4, 'checkpoint_type': 'CHECKPOINT', 'tasks': {}, 'external_path': 'file:/tmp/gp-runtime/proof-checkpoints-4/0e2a9cb9d66a809e456d083ff416a38e/chk-1', 'discarded': False}
+%3|1797479722.553|FAIL|rdkafka#producer-2| [thrd:localhost:19092/bootstrap]: localhost:19092/bootstrap: Connect to ipv6#[::1]:19092 failed: Connection refused (after 0ms in state CONNECT)
+Fixture before-restart published, including correction after clock
+%3|1797479729.460|FAIL|rdkafka#consumer-2| [thrd:localhost:19092/bootstrap]: localhost:19092/bootstrap: Connect to ipv6#[::1]:19092 failed: Connection refused (after 0ms in state CONNECT)
+REAL KAFKA BEFORE: {'T03': 'PASS', 'T04': 'PASS', 'T05': 'PASS', 'clock_progress': 'PASS', 'validated_meter_count': 2, 'quarantined': 7, 'latest_event_id': '8cdbe1a77092fc1abb97f662e1b4265a5b1521db5f64bb3bbcf76a3538c8140f', 'revision': 2, 'import_kwh': 9.2}
+Stopping dedicated local TaskManager for actual restore
+Stopping taskexecutor daemon (pid: 3016) on host 18beaf01d6bb.
+Starting taskexecutor daemon on host 18beaf01d6bb.
+Actual local TaskManager recovery PASS
+%3|1797479749.294|FAIL|rdkafka#producer-1| [thrd:localhost:19092/bootstrap]: localhost:19092/bootstrap: Connect to ipv6#[::1]:19092 failed: Connection refused (after 0ms in state CONNECT)
+Post-restart exact duplicate and fresh reading published
+REAL KAFKA AFTER: {'T03': 'PASS', 'T04': 'PASS', 'T05': 'PASS', 'clock_progress': 'PASS', 'validated_meter_count': 3, 'quarantined': 7, 'latest_event_id': '8cdbe1a77092fc1abb97f662e1b4265a5b1521db5f64bb3bbcf76a3538c8140f', 'revision': 2, 'import_kwh': 9.2}
+bronze/raw_events committed snapshot 413932733918906800
+silver/validated_events committed snapshot 7674763731549077613
+Local Kafka+Flink+Iceberg smoke passed (local catalog, no Trino/Astra)

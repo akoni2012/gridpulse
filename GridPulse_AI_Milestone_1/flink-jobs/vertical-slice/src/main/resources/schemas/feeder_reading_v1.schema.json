@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gridpulse:feeder_reading:v1",
+  "title": "GridPulse feeder_reading v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "schema_version",
+    "event_time",
+    "ingestion_time",
+    "revision",
+    "event_type",
+    "interval_start",
+    "interval_end",
+    "feeder_id",
+    "supplied_import_kwh",
+    "supplied_export_kwh",
+    "quality_status"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ingestion_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "const": "FEEDER_READING"
+    },
+    "interval_start": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "interval_end": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "feeder_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supplied_import_kwh": {
+      "type": "number",
+      "minimum": 0
+    },
+    "supplied_export_kwh": {
+      "type": "number",
+      "minimum": 0
+    },
+    "quality_status": {
+      "enum": [
+        "ACTUAL",
+        "ESTIMATED",
+        "INVALID"
+      ]
+    },
+    "topology_version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

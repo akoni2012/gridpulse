@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "before": {
+    "8c60f0a1c0862578404bf1f9bbb3a65c": {
+      "className": "completed",
+      "id": 9,
+      "status": "COMPLETED",
+      "is_savepoint": false,
+      "savepointFormat": null,
+      "trigger_timestamp": 1797479739100,
+      "latest_ack_timestamp": 1797479739117,
+      "checkpointed_size": 13471,
+      "state_size": 13471,
+      "end_to_end_duration": 17,
+      "alignment_buffered": 0,
+      "processed_data": 0,
+      "persisted_data": 0,
+      "num_subtasks": 4,
+      "num_acknowledged_subtasks": 4,
+      "checkpoint_type": "CHECKPOINT",
+      "tasks": {},
+      "external_path": "file:/tmp/gp-runtime/proof-checkpoints-4/8c60f0a1c0862578404bf1f9bbb3a65c/chk-9",
+      "discarded": false
+    },
+    "0e2a9cb9d66a809e456d083ff416a38e": {
+      "className": "completed",
+      "id": 3,
+      "status": "COMPLETED",
+      "is_savepoint": false,
+      "savepointFormat": null,
+      "trigger_timestamp": 1797479739164,
+      "latest_ack_timestamp": 1797479739182,
+      "checkpointed_size": 5362,
+      "state_size": 5362,
+      "end_to_end_duration": 18,
+      "alignment_buffered": 0,
+      "processed_data": 0,
+      "persisted_data": 0,
+      "num_subtasks": 4,
+      "num_acknowledged_subtasks": 4,
+      "checkpoint_type": "CHECKPOINT",
+      "tasks": {},
+      "external_path": "file:/tmp/gp-runtime/proof-checkpoints-4/0e2a9cb9d66a809e456d083ff416a38e/chk-3",
+      "discarded": false
+    }
+  },
+  "restored": {
+    "8c60f0a1c0862578404bf1f9bbb3a65c": {
+      "id": 9,
+      "restore_timestamp": 1797479745427,
+      "is_savepoint": false,
+      "external_path": "file:/tmp/gp-runtime/proof-checkpoints-4/8c60f0a1c0862578404bf1f9bbb3a65c/chk-9"
+    },
+    "0e2a9cb9d66a809e456d083ff416a38e": {
+      "id": 3,
+      "restore_timestamp": 1797479745445,
+      "is_savepoint": false,
+      "external_path": "file:/tmp/gp-runtime/proof-checkpoints-4/0e2a9cb9d66a809e456d083ff416a38e/chk-3"
+    }
+  }
+}

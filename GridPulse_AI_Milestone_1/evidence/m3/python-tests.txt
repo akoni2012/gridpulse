@@ -1,0 +1,12 @@
+Prepared /tmp/tmpizwnfsj1/fixture: 9,600 historical meter readings, 4,896 profiles, run_id=ede30866-3460-5a77-a2a7-a995cf6b9471
+test_archive_template_keeps_working_catalog (test_m3_host.HostTest.test_archive_template_keeps_working_catalog) ... ok
+test_astra_projection_day_and_version (test_m3_host.HostTest.test_astra_projection_day_and_version) ... ok
+test_budget_and_immutable_conflict (test_m3_host.HostTest.test_budget_and_immutable_conflict) ... ok
+test_commit_only_after_insert (test_m3_host.HostTest.test_commit_only_after_insert) ... ok
+test_fixture_scenarios_and_same_bytes (test_m3_host.HostTest.test_fixture_scenarios_and_same_bytes) ... ok
+test_reference_complete_and_corrupt (test_m3_host.HostTest.test_reference_complete_and_corrupt) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.199s
+
+OK

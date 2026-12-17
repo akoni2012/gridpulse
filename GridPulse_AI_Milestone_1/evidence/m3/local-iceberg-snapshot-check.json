@@ -1,0 +1,20 @@
+{
+  "bronze/raw_events": {
+    "snapshot_id": 413932733918906800,
+    "row_count": 5146
+  },
+  "silver/validated_events": {
+    "snapshot_id": 7674763731549077613,
+    "row_count": 8
+  },
+  "status": "PASS",
+  "run_id": "0d20809a-e260-5de3-8f8e-90a3271a0cfc",
+  "catalog": "local Hadoop Iceberg; not M1 REST/RustFS",
+  "reader": "PyIceberg committed snapshot, not Trino",
+  "raw_exact_source_positions": 17,
+  "invalid_utf8_preserved": true,
+  "post_restore_meter_revisions": 3,
+  "latest_validated_event_id": "8cdbe1a77092fc1abb97f662e1b4265a5b1521db5f64bb3bbcf76a3538c8140f",
+  "latest_revision": 2,
+  "latest_import_kwh": 9.2
+}
